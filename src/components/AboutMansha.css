@@ -1,0 +1,24 @@
+.about-mansha-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  pointer-events: none; /* So it doesn't block other apps */
+}
+
+.mansha-img {
+  width: 300px;
+  margin-left: 0px;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  0% { filter: drop-shadow(0 0 5px #f0c); }
+  100% { filter: drop-shadow(0 0 20px #f0c); }
+}

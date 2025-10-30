@@ -1,0 +1,71 @@
+.robot-genie-container {
+  position: absolute;
+  bottom: 3rem; /* ↓ was 8.5rem, now closer to button */
+  left: 50%;
+  transform: translateX(-50%) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 25;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+}
+
+.robot-genie-container.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-20px) scale(1);
+  pointer-events: auto;
+}
+
+.robot-image {
+  height: 180px;  /* ↓ you can tweak this to your liking */
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px #00f0ff88) brightness(1.1);
+  animation: floatBot 2.5s ease-in-out infinite;
+}
+@keyframes floatBot {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+.robot-aura {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #00f0ff22 0%, transparent 70%);
+  position: absolute;
+  bottom: 30px;
+  z-index: -1;
+  animation: auraPulse 2s ease-in-out infinite;
+}
+
+@keyframes auraPulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 0.5; }
+}
+
+.robot-msg-beside {
+  font-size: 0.75rem;
+  color: #00f0ff;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 6px 14px;
+  border-radius: 6px;
+  backdrop-filter: blur(4px);
+  font-family: monospace;
+  opacity: 0.9;
+  animation: fadeInMsg 1s ease forwards;
+  max-width: 180px;
+  line-height: 1.2;
+}
+
+
+@keyframes fadeInMsg {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

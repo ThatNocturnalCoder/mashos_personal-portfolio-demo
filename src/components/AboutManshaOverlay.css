@@ -1,0 +1,412 @@
+/* AboutManshaOverlay.css */
+.about-mansha-overlay {
+  position: fixed;
+  top: 100px;
+  left: 100px;
+  width: 60vw;
+  height: 60vh;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+
+.mansha-image {
+  position: absolute;
+  left: -550px;
+  top: -250px;
+  transform: translateY(-50%);
+  z-index: 1000;
+  max-width: none;
+  max-height: none;
+  width: 300px;
+  height: auto;
+  filter: drop-shadow(0 0 15px #ff77e9);
+}
+
+.photo-container {
+  position: absolute;
+  top: 50%;
+  left: 0px;
+  transform: translateY(-70%);
+  z-index: 2;
+}
+
+/* HUD BUTTONS IN SEMICIRCLE */
+.hud-buttons-container {
+  position: absolute;
+  top: -220px;
+  left: -100px; /* center of image + some offset */
+  width: 0;
+  height: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.futuristic-hud-button {
+  position: absolute;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: dashOut 0.4s ease-out forwards;
+}
+@keyframes dashOut {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.hud-connector-wire {
+  width: 50px;
+  height: 2px;
+  background: cyan;
+  position: absolute;
+  left: -50px;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 0 6px cyan;
+}
+
+.hud-button-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: url('../assets/grid.png'), rgba(0, 255, 255, 0.07); /* Replace with actual grid/hex pattern */
+  background-blend-mode: overlay;
+  padding: 10px 20px;
+  border: 1px solid cyan;
+  border-radius: 4px;
+  clip-path: polygon(
+    10% 0%, 100% 0%, 100% 80%, 90% 100%,
+    0% 100%, 0% 20%
+  );
+  box-shadow: 0 0 10px cyan;
+  transition: all 0.3s ease-in-out;
+}
+
+.hud-button-content:hover {
+  filter: brightness(1.6);
+  transform: scale(1.05);
+}
+
+.hud-text-label {
+  white-space: nowrap;
+  font-family: 'Orbitron', 'Share Tech Mono', sans-serif;
+  color: cyan;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 0 5px cyan;
+}
+
+.hud-connector-svg {
+  position: absolute;
+  left: -60px;
+  top: 140px;
+  z-index: 1;
+  overflow: visible;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.futuristic-hud-button.active .hud-button-content {
+  box-shadow: 0 0 20px cyan, 0 0 40px cyan;
+  transform: scale(1.1);
+  background: rgba(0, 255, 255, 0.1);
+}
+
+.hud-info-panel-fixed {
+  position: fixed;
+  top: -250px;         /* Adjust position to your liking */
+  right: -400px;
+  background: rgba(0, 0, 0, 0.85);
+  color: cyan;
+  padding: 16px;
+  border: 1px solid cyan;
+  border-radius: 6px;
+  width: 300px;
+  z-index: 9999;
+  box-shadow: 0 0 15px cyan;
+  font-family: 'Orbitron', 'Share Tech Mono', sans-serif;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.panel-header button {
+  background: transparent;
+  border: none;
+  color: cyan;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.panel-content {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.info-panel-content {
+  padding: 20px;
+  color: #fff;
+  font-family: 'Orbitron', 'Share Tech Mono', sans-serif;
+}
+
+.info-title {
+  font-size: 20px;
+  color: cyan;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.edu-entry {
+  margin-bottom: 20px;
+}
+
+.edu-entry h3 {
+  font-size: 16px;
+  color: #00ffff;
+  margin-bottom: 4px;
+}
+
+.edu-entry p {
+  margin: 2px 0;
+  font-size: 14px;
+  color: #ccc;
+}
+
+.edu-year {
+  color: #ff77e9;
+}
+
+.skills-panel {
+  max-height: 100%;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.skill-category {
+  margin-bottom: 18px;
+}
+
+.skill-category h3 {
+  color: #00ffff;
+  font-size: 15px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-badge {
+  background: rgba(0, 255, 255, 0.08);
+  border: 1px solid cyan;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 4px;
+  font-family: 'Share Tech Mono', 'Orbitron', sans-serif;
+  color: cyan;
+  box-shadow: 0 0 6px cyan;
+  transition: transform 0.3s ease;
+  text-shadow: 0 0 3px cyan;
+}
+
+.tech-badge:hover {
+  transform: scale(1.05);
+  filter: brightness(1.4);
+}
+
+.shields-badge {
+  height: 28px;
+  margin: 4px;
+  filter: drop-shadow(0 0 4px cyan);
+  transition: transform 0.2s ease-in-out;
+}
+
+.shields-badge:hover {
+  transform: scale(1.05);
+}
+
+.project-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 20px 30px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.project-card {
+  background: rgba(0, 255, 255, 0.05);
+  border: 1px solid cyan;
+  border-radius: 10px;
+  padding: 20px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 10px cyan;
+  font-family: 'Share Tech Mono', monospace;
+  color: cyan;
+  text-shadow: 0 0 3px cyan;
+  transition: transform 0.2s ease-in-out;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 15px cyan;
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.project-header h3 {
+  margin: 0;
+  font-size: 16px;
+  text-shadow: 0 0 5px cyan;
+}
+
+.project-date {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.project-stack {
+  font-size: 13px;
+  margin-bottom: 10px;
+  font-style: italic;
+  color: #77ffff;
+}
+
+.project-bullets {
+  padding-left: 20px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.github-btn {
+  font-size: 12px;
+  padding: 6px 12px;
+  border: 1px solid cyan;
+  color: cyan;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.3s ease-in-out;
+  display: inline-block;
+}
+
+.github-btn:hover {
+  background: cyan;
+  color: #000;
+  box-shadow: 0 0 8px cyan;
+}
+.resume-panel {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+.hud-info-panel-fixed {
+  width: 600px;
+  height: 450px;
+  background: rgba(0, 0, 0, 0.75);
+  position: absolute;
+  right: 50px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid cyan;
+  border-radius: 10px;
+  box-shadow: 0 0 12px cyan;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  backdrop-filter: blur(6px);
+}
+.extracurriculars-panel {
+  padding: 30px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  color: cyan;
+  text-shadow: 0 0 4px cyan;
+  line-height: 1.6;
+}
+
+.extra-list {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.extra-list li {
+  margin-bottom: 15px;
+  padding-left: 10px;
+  position: relative;
+}
+
+.extra-list li::before {
+  content: '➤';
+  position: absolute;
+  left: -15px;
+  color: #00ffff;
+  font-size: 16px;
+  text-shadow: 0 0 4px #00ffff;
+}
+.certificates-panel {
+  padding: 30px;
+  color: cyan;
+  text-shadow: 0 0 5px cyan;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.cert-card {
+  background-color: rgba(0, 255, 255, 0.08);
+  padding: 10px;
+  border: 1px solid cyan;
+  border-radius: 5px;
+  text-align: center;
+  box-shadow: 0 0 6px cyan;
+}
+
+.cert-image {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 0 8px cyan;
+}
+
+.cert-title {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
